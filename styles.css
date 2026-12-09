@@ -117,6 +117,7 @@ button {
   width: 40%;
   text-align: center;
   padding: 20px;
+  border: 2px solid red;
 }
 #volume-control {
   width: 40%;

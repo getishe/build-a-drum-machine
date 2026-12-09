@@ -4,9 +4,9 @@ const drums = document.querySelectorAll(".drum-pad");
 const clips = document.querySelectorAll(".clip");
 const display = document.getElementById("display");
 const volumeSlider = document.getElementById("volume-slider");
-const powerSwitch = document.getElementById("power-switch");
+const toggleChecked = document.querySelector(".toggle input[type='checkbox']");
 const bankSwitch = document.getElementById("bank-switch");
-
+const displayTextOutput = document.getElementById("display-text-output");
 // function play(sound) {
 //   let result;
 //   let attribute = sound.getAttribute("id");
@@ -24,11 +24,21 @@ const bankSwitch = document.getElementById("bank-switch");
 //     });
 //   });
 // });
+
 drums.forEach((element) => {
   element.addEventListener("click", () => {
     audios.forEach((audio) => {
       audio = element.querySelector("audio");
       audio.play();
+      if (toggleChecked.checked) {
+        displayTextOutput.textContent = audio
+          .getAttribute("src")
+          .split("/")
+          .pop()
+          .split(".")[0];
+      } else {
+        displayTextOutput.textContent = "";
+      }
     });
   });
 });
@@ -39,4 +49,30 @@ document.addEventListener("keydown", (event) => {
       audio.play();
     }
   });
+});
+// DOMContentLoaded = () => {
+//   audios.forEach((audio) => {
+//     audio.muted = false;
+//     toggleChecked.checked = ;
+//   });
+// };
+document.addEventListener("DOMContentLoaded", () => {
+  audios.forEach((audio) => {
+    audio.muted = true;
+  });
+  toggleChecked.checked = false;
+  displayTextOutput.textContent = "";
+});
+
+toggleChecked.addEventListener("change", () => {
+  if (toggleChecked.checked) {
+    audios.forEach((audio) => {
+      audio.muted = false;
+    });
+  } else {
+    audios.forEach((audio) => {
+      audio.muted = true;
+      displayTextOutput.textContent = "";
+    });
+  }
 });
