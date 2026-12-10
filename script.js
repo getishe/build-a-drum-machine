@@ -6,7 +6,8 @@ const display = document.getElementById("display");
 const volumeSlider = document.getElementById("volume-slider");
 const toggleChecked = document.querySelector(".toggle input[type='checkbox']");
 const bankSwitch = document.getElementById("bank-switch");
-const displayTextOutput = document.getElementById("display-text-output");
+const displayTextOutput = document.getElementById("display");
+const displayText = document.getElementById("display-out-put");
 // function play(sound) {
 //   let result;
 //   let attribute = sound.getAttribute("id");
@@ -30,12 +31,15 @@ drums.forEach((element) => {
     audios.forEach((audio) => {
       audio = element.querySelector("audio");
       audio.play();
+
       if (toggleChecked.checked) {
-        displayTextOutput.textContent = audio
-          .getAttribute("src")
-          .split("/")
-          .pop()
-          .split(".")[0];
+        // displayTextOutput.textContent = audio
+        //   .getAttribute("src")
+        //   .split("/")
+        //   .pop()
+        //   .split(".")[0];
+
+        displayTextOutput.textContent = audio.getAttribute("data-name");
       } else {
         displayTextOutput.textContent = "";
       }
@@ -47,6 +51,17 @@ document.addEventListener("keydown", (event) => {
   audios.forEach((audio) => {
     if (event.key.toUpperCase() === audio.getAttribute("id")) {
       audio.play();
+
+      if (toggleChecked.checked) {
+        // displayTextOutput.textContent = audio
+        //   .getAttribute("src")
+        //   .split("/")
+        //   .pop()
+        //   .split(".")[0];
+        displayTextOutput.textContent = audio.getAttribute("data-name");
+      } else {
+        displayTextOutput.textContent = "";
+      }
     }
   });
 });
@@ -56,23 +71,36 @@ document.addEventListener("keydown", (event) => {
 //     toggleChecked.checked = ;
 //   });
 // };
-document.addEventListener("DOMContentLoaded", () => {
-  audios.forEach((audio) => {
-    audio.muted = true;
-  });
-  toggleChecked.checked = false;
-  displayTextOutput.textContent = "";
-});
 
 toggleChecked.addEventListener("change", () => {
-  if (toggleChecked.checked) {
+  if (toggleChecked.checked === true) {
     audios.forEach((audio) => {
       audio.muted = false;
+      displayText.textContent = "Power: on";
+      displayTextOutput.textContent = "";
     });
   } else {
     audios.forEach((audio) => {
       audio.muted = true;
       displayTextOutput.textContent = "";
+      displayText.textContent = "Power: off";
+    });
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  let defaultToggle = toggleChecked.checked;
+  if (defaultToggle === true) {
+    audios.forEach((audio) => {
+      audio.muted = false;
+      displayText.textContent = "Power: On";
+      displayTextOutput.textContent = "";
+    });
+  } else {
+    audios.forEach((audio) => {
+      audio.muted = true;
+      displayTextOutput.textContent = "";
+      displayText.textContent = "Power: Off";
     });
   }
 });
