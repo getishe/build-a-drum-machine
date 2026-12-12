@@ -70,23 +70,58 @@ drums.forEach((element) => {
 });
 
 document.addEventListener("keydown", (event) => {
+  // audios.forEach((audio) => {
+  // if (event.key.toUpperCase() === audio.getAttribute("id")) {
+  //   audio.play();
+  //   if (toggleChecked.checked) {
+  //     // displayTextOutput.textContent = audio
+  //     //   .getAttribute("src")
+  //     //   .split("/")
+  //     //   .pop()
+  //     //   .split(".")[0];
+  //     displayTextOutput.textContent = audio.getAttribute("data-name");
+  //   } else {
+  //     displayTextOutput.textContent = "";
+  //   }
+  // }
+  let activeBank, dataKey;
   audios.forEach((audio) => {
-    if (event.key.toUpperCase() === audio.getAttribute("id")) {
-      audio.play();
+    activeBank = audio.getAttribute("data-bank");
+    dataKey = audio.getAttribute("data-key");
+    if (bankSwitch.checked) {
+      if (activeBank === "smooth" && dataKey === event.key.toUpperCase()) {
+        audio.play();
+      }
+    } else if (!bankSwitch.checked) {
+      if (activeBank === "heater" && dataKey === event.key.toUpperCase()) {
+        audio.play();
+      }
+    }
 
-      if (toggleChecked.checked) {
+    if (bankSwitch.checked) {
+      if (activeBank === "smooth" && dataKey === event.key.toUpperCase()) {
         // displayTextOutput.textContent = audio
         //   .getAttribute("src")
         //   .split("/")
         //   .pop()
         //   .split(".")[0];
+
         displayTextOutput.textContent = audio.getAttribute("data-name");
-      } else {
-        displayTextOutput.textContent = "";
       }
     }
+    if (!bankSwitch.checked) {
+      if (activeBank === "heater" && dataKey === event.key.toUpperCase()) {
+        displayTextOutput.textContent = audio.getAttribute("data-name");
+      }
+    }
+
+    if (!toggleChecked.checked) {
+      displayTextOutput.textContent = "";
+    }
+    // });
   });
 });
+// });
 // DOMContentLoaded = () => {
 //   audios.forEach((audio) => {
 //     audio.muted = false;
